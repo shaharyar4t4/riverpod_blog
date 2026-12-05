@@ -16,11 +16,21 @@ final counter = StateProvider<int>((ref) {
   return 0;
 });
 
-class HomeScreen extends ConsumerWidget {
+final switchprovide = StateProvider<bool>((ref) {
+  return false;
+});
+
+// ==> this is for stateful widget -- stateless and statefull work some bs lifecycle need hoti (initalstate, dispose etc)
+class HomeScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  @override
+  Widget build(BuildContext context) {
     debugPrint("HomeScreen build");
 
     return Scaffold(
@@ -32,6 +42,7 @@ class HomeScreen extends ConsumerWidget {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          // the consumer widget is build specific widgets. ==>> counter app
           Consumer(
             builder: (context, ref, child) {
               final simplecounter = ref.watch(counter);
@@ -40,19 +51,110 @@ class HomeScreen extends ConsumerWidget {
             },
           ),
 
-          ElevatedButton(
-            onPressed: () {
-              ref
-                  .read(counter.notifier)
-                  .state++; // notifier is mainly to help to change the values.
+          // ==>> switch
+          Consumer(
+            builder: (context, ref, child) {
+              final simpleswitch = ref.watch(switchprovide);
+              debugPrint("build 3");
+              return Switch(
+                value: simpleswitch,
+                onChanged: (value) {
+                  ref.read(switchprovide.notifier).state =
+                      value; // notifier is mainly to help to change the values.
+                },
+              );
             },
-            child: const Text("+"),
+          ),
+
+          // counter value btn which is change the value of counter.
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ElevatedButton(
+                onPressed: () {
+                  ref.read(counter.notifier).state--; // notifier is mainly to help to change the values.
+                },
+                child: const Text("-"),
+              ),
+              const SizedBox(width: 20),
+              ElevatedButton(
+                onPressed: () {
+                  ref.read(counter.notifier).state++; // notifier is mainly to help to change the values.
+                },
+                child: const Text("+"),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
 }
+
+// class HomeScreen extends ConsumerWidget {
+//   const new({super.key});
+
+//   @override
+//   Widget build(BuildContext context, WidgetRef ref) {
+//     debugPrint("HomeScreen build");
+
+//     return Scaffold(
+//       appBar: AppBar(
+//         title: Text("Home"),
+//         leading: Icon(Icons.notification_add),
+//       ),
+
+//       body: Column(
+//         mainAxisAlignment: MainAxisAlignment.center,
+//         children: [
+//           // the consumer widget is build specific widgets. ==>> counter app
+//           Consumer(
+//             builder: (context, ref, child) {
+//               final simplecounter = ref.watch(counter);
+//               debugPrint("build $simplecounter");
+//               return Center(child: Text(simplecounter.toString()));
+//             },
+//           ),
+
+//           // ==>> switch
+//           Consumer(
+//             builder: (context, ref, child) {
+//               final simpleswitch = ref.watch(switchprovide);
+//               debugPrint("build 3");
+//               return Switch(
+//                 value: simpleswitch,
+//                 onChanged: (value) {
+//                   ref.read(switchprovide.notifier).state =
+//                       value; // notifier is mainly to help to change the values.
+//                 },
+//               );
+//             },
+//           ),
+
+//           // counter value btn which is change the value of counter.
+//           Row(
+//             mainAxisAlignment: MainAxisAlignment.center,
+//             children: [
+//               ElevatedButton(
+//                 onPressed: () {
+//                   ref.read(counter.notifier).state--; // notifier is mainly to help to change the values.
+//                 },
+//                 child: const Text("-"),
+//               ),
+//               const SizedBox(width: 20),
+//               ElevatedButton(
+//                 onPressed: () {
+//                   ref.read(counter.notifier).state++; // notifier is mainly to help to change the values.
+//                 },
+//                 child: const Text("+"),
+//               ),
+//             ],
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
 
 // ===> this code implement for statefull widget..
 
