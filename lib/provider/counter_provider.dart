@@ -1,15 +1,20 @@
-// import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-// part 'generated/counter_provider.g.dart';
+part 'counter_provider.g.dart'; // this is genrate the file and provider.
 
-// @riverpod
+@riverpod
+class Counter extends _$Counter{
 
-// class Counter extend _$Counter{
-//     @override
-//     // the counter of build is start value initialize
-//    int build() => 0;
+  @override
+   int build() => 0; // start the count by 0
 
-//    // method defines 
-//    void increament() => state++;
+   void increament() => state++;
 
-// }
+   void decreament() => state--;
+    
+}
+
+// first you this line for genrate the provider and run command of build runner 
+
+// dart run build_runner watch --delete-conflicting-outputs
+// the command is auto build if some case changes to instance change

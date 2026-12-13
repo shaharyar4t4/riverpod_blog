@@ -21,12 +21,7 @@ version: 1.0.0+1
 environment:
   sdk: ^3.14.0
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
+
 dependencies:
   flutter:
     sdk: flutter
@@ -36,8 +31,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^3.5.0  #this package for manage the code base of riverpod.. 
-  riverpod: ^3.5.0  # this package is help to actual code base of riverpod..
-  # riverpod_annotation: ^4.0.8
+  riverpod_annotation: ^4.0.8  # the package is only for code generation (in riverpod)
+  freezed_annotation: ^3.1.0 # this package help to genrate the code freezed for model genrate.
+  json_annotation: ^4.12.0 #create code for JSON serialization and deserialization
+   
+
 
 dev_dependencies:
   flutter_test:
@@ -49,8 +47,12 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-  # build_runner: ^2.17.1
-  # riverpod_generator: ^4.0.10
+  build_runner: ^2.17.1
+  riverpod_generator: ^4.0.10
+  freezed: ^4.0.3 # the package is only for generate the model code (automatic)
+  json_serializable: ^6.15.2
+
+  
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
