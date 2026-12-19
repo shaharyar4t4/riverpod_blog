@@ -1,7 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 // import 'package:riverpodexample/screen/home_screen.dart';
-import 'package:riverpodexample/screen/todo_screen.dart';
+// import 'package:riverpodexample/screen/todo_screen.dart';
+import 'package:riverpodexample/screen/user_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'Flutter Demo',
         theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-        home: TodoScreen(),
+        home: UserScreen()
       ),
     );
   }

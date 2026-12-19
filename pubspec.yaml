@@ -34,6 +34,7 @@ dependencies:
   riverpod_annotation: ^4.0.8  # the package is only for code generation (in riverpod)
   freezed_annotation: ^3.1.0 # this package help to genrate the code freezed for model genrate.
   json_annotation: ^4.12.0 #create code for JSON serialization and deserialization
+  dio: ^5.11.1
    
 
 

@@ -40,7 +40,7 @@ final class TodoProvider extends $NotifierProvider<Todo, List<TodoModel>> {
   }
 }
 
-String _$todoHash() => r'679c98b5512d552981c59af067d22c76c364d4eb';
+String _$todoHash() => r'6c15b3b075d42c98d0d475d6764b22409a780ef8';
 
 abstract class _$Todo extends $Notifier<List<TodoModel>> {
   List<TodoModel> build();
