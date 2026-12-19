@@ -43,7 +43,7 @@ class TodoScreen extends ConsumerWidget {
                     ),
                 // SHOW SNAKEBAR
                 showSnakeBar(context),
-                input.text = "", // when press entry emptry the textfield
+                input.text = "", // when press entry emptry the textfield empty now
               },
             ),
 
@@ -68,11 +68,23 @@ class TodoScreen extends ConsumerWidget {
                           : null,
                     ),
                     // CHECKBOX LOGIC..
-                    trailing: Checkbox(
-                      value: simpletodo[index].completed,
-                      onChanged: (value) => ref
-                          .read(todoProvider.notifier)
-                          .toggleTodo(simpletodo[index].id, value!),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Checkbox(
+                          value: simpletodo[index].completed,
+                          onChanged: (value) => ref
+                              .read(todoProvider.notifier)
+                              .toggleTodo(simpletodo[index].id, value!),
+                        ),
+
+                      // DELETE LOGIC....
+                        IconButton(onPressed: (){
+                          ref.read(todoProvider.notifier).removeTodo(simpletodo[index].id);
+
+                          showSnakeBardelete(context);
+                        }, icon: Icon(Icons.delete))
+                      ],
                     ),
                   ),
                 );
@@ -91,12 +103,21 @@ class TodoScreen extends ConsumerWidget {
 showSnakeBar(BuildContext context) {
   return ScaffoldMessenger.of(context).showSnackBar(showbar);
 }
+showSnakeBardelete(BuildContext context) {
+  return ScaffoldMessenger.of(context).showSnackBar(showbardelete);
+}
 
 // the snake bar show components
 
 const showbar = SnackBar(
   content: Text(
     "Todo Added",
+    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+  ),
+);
+const showbardelete = SnackBar(
+  content: Text(
+    "Todo Deleted",
     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
   ),
 );

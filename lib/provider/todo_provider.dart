@@ -6,6 +6,7 @@ part 'todo_provider.g.dart';
 @riverpod
 class Todo extends _$Todo {
   @override
+  // show as a state
   List<TodoModel> build() {
     return [];
   }
@@ -21,5 +22,10 @@ class Todo extends _$Todo {
       for (final todo in state)
         if (todo.id == id) todo.copyWith(completed: isCompleted) else todo,
     ];
+  }
+  void removeTodo(int id){
+    state = state.where((todo) => todo.id != id).toList();
+    // where is refer the means the curent id is me ha kiya nhi ha ?
+    // (todo) => todo.id != id (Keep every Todo whose ID is NOT equal to the ID I want to remove)
   }
 }
